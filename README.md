@@ -1,51 +1,29 @@
-# youtube-summary
+# Skills
 
-A Claude Code skill that downloads a YouTube video's subtitles, reads the whole transcript, and writes a detailed summary with clickable timestamps.
+Agent skills I use and share. They follow the `SKILL.md` format, which Claude Code, Codex and other coding agents can read.
 
-## What you get
-
-- A short overview of the video's subject, main claim and conclusion
-- A section per chapter, or per topic when the video has no chapters
-- Key takeaways
-- Tools, people and links mentioned in the video
-
-The skill uses human-made subtitles in the spoken language when they exist, and YouTube's auto-generated captions otherwise. If a video has no captions, it says so and stops.
+| Skill | What it does |
+|---|---|
+| [youtube-summary](skills/youtube-summary) | Summarizes a YouTube video from its subtitles, with clickable timestamps |
 
 ## Install
 
-You need Python 3.9 or newer and [yt-dlp](https://github.com/yt-dlp/yt-dlp/wiki/Installation).
+You need Node.js for the installer. It asks which skills you want and which tools to install them for:
 
 ```bash
-git clone https://github.com/pbrdebruijn/youtube-summary ~/.claude/skills/youtube-summary
+npx skills add pbrdebruijn/skills
 ```
 
-To update, run `git pull` in that folder.
-
-## Use
-
-Paste a link and ask for a summary, or run:
-
-```
-/youtube-summary https://www.youtube.com/watch?v=aircAruvnKk
-```
-
-You can also ask a question about the video, and Claude answers that first.
-
-The script works without Claude too. It prints the path of a timestamped transcript:
+To skip the questions, name both:
 
 ```bash
-python3 scripts/transcript.py "https://www.youtube.com/watch?v=aircAruvnKk"
+npx skills add pbrdebruijn/skills --skill youtube-summary --agent claude-code codex --global
 ```
 
-## Limits
+Update installed skills with `npx skills update`. Each skill's README lists what else it needs.
 
-- One video at a time, no playlists.
-- It reads subtitles only, so it misses anything shown but not said.
-- Auto-generated captions can be garbled, which makes the summary weaker.
-- Long videos use many tokens. A 2.5-hour podcast is about 30,000 words.
+The installer is [vercel-labs/skills](https://github.com/vercel-labs/skills), an open source project I'm not affiliated with. It collects telemetry, which `--no-telemetry` turns off.
 
-## Test
+## License
 
-```bash
-python3 scripts/test_transcript.py
-```
+[MIT](LICENSE)
