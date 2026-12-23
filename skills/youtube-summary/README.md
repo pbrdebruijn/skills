@@ -39,6 +39,8 @@ python3 scripts/transcript.py "https://www.youtube.com/watch?v=aircAruvnKk"
 
 I recommend Claude Sonnet for detailed summaries. In a small test it matched Opus at about half the cost.
 
+Results for a 12-minute video with clean, human-made captions:
+
 | Model | Result | Cost |
 |---|---|---|
 | Opus 5.6 | No factual errors found, good coverage | About $0.44 (estimate) |
@@ -47,9 +49,11 @@ I recommend Claude Sonnet for detailed summaries. In a small test it matched Opu
 
 Haiku is fine for deciding whether a video is worth watching, but don't rely on its details.
 
+I also ran Sonnet on a 2.5-hour interview with auto-generated captions, about 24,600 words. It cost $0.39 and took just over 2 minutes. The check found one small overstatement and no other factual errors. Sonnet also corrected most names the captions had misspelled.
+
 Start a new session with the model you want. In my test, a Sonnet subagent inside an Opus session cost slightly more than letting Opus write the summary there, because the subagent first had to load about 45,000 tokens of instructions and tools. Your setup may load less.
 
-This was one 12-minute video with clean, human-made captions and one run per model in December 2026. Claude Opus compared the summaries with the transcript, including its own. Costs use API list prices, and the Opus figure assumes the same token use as Sonnet. I haven't compared the models on long videos or poor captions.
+These are single runs from December 2026. Claude Opus checked the summaries against the transcripts, including its own. Costs use API list prices, and the Opus figure assumes the same token use as Sonnet. Only Sonnet was tested on the long video, and no model was tested on badly garbled captions.
 
 ## Limits
 

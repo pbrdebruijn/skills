@@ -55,7 +55,7 @@ If the user asked a specific question, answer that first. Otherwise use this tem
 - Write full sentences, even when a terse output mode is active. The user asked for detail.
 - Attribute opinions and disputed claims to the speaker. Keep your own commentary out, or label it as yours. That includes advice you infer from the speaker's verdicts.
 - When the speaker calls something best, worst or recommended, give the downsides or caveats they named in the same place.
-- Omit "Mentioned in the video" when it would be empty. Items found only in the description go there too, labeled as such.
+- "Mentioned in the video" covers what the speakers discuss, so leave out sponsors. Items found only in the description go there too, labeled as such. Omit the section when it would be empty.
 - End with one line on limits when they apply: captions that are auto-generated, translated or garbled, or a video that relies on visuals the transcript cannot show.
 
 Deliver the summary in the reply. Write a file only when the user asks for one.
