@@ -35,6 +35,22 @@ The script also works on its own. It prints the path of a timestamped transcript
 python3 scripts/transcript.py "https://www.youtube.com/watch?v=aircAruvnKk"
 ```
 
+## Which model to use
+
+I recommend Claude Sonnet for detailed summaries. In a small test it matched Opus at about half the cost.
+
+| Model | Result | Cost |
+|---|---|---|
+| Opus 5.6 | No factual errors found, good coverage | About $0.44 (estimate) |
+| Sonnet 5.6 | One trivial error, most complete | $0.22 |
+| Haiku 5.5 | Several factual errors, some details missing | $0.015 |
+
+Haiku is fine for deciding whether a video is worth watching, but don't rely on its details.
+
+Start a new session with the model you want. In my test, a Sonnet subagent inside an Opus session cost slightly more than letting Opus write the summary there, because the subagent first had to load about 45,000 tokens of instructions and tools. Your setup may load less.
+
+This was one 12-minute video with clean, human-made captions and one run per model in December 2026. Claude Opus compared the summaries with the transcript, including its own. Costs use API list prices, and the Opus figure assumes the same token use as Sonnet. I haven't compared the models on long videos or poor captions.
+
 ## Limits
 
 - One video at a time, no playlists.
