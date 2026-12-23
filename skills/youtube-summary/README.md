@@ -37,7 +37,7 @@ python3 scripts/transcript.py "https://www.youtube.com/watch?v=aircAruvnKk"
 
 ## Which model to use
 
-I recommend Claude Sonnet. Over four test videos it was about as accurate as Opus, at 55% of the cost.
+I recommend Claude Sonnet. Over four test videos it was about as accurate as Opus, at 54% of the cost.
 
 Factual errors found, and cost per summary:
 
@@ -45,9 +45,9 @@ Factual errors found, and cost per summary:
 |---|---|---|---|
 | 12 min, human-made captions | 1 small, $0.46 | 1 trivial, $0.22 | Several, $0.015 |
 | 21 min, auto-captions, many dates and numbers | None, $0.39 | None, $0.25 | 1 small, $0.017 |
-| 2.5 hours, auto-captions | None, $0.67 | 1 small, $0.39 | At least 6, $0.078 |
+| 2.5 hours, auto-captions | None, $0.67 | 1 small, $0.36 | At least 6, $0.078 |
 | 4 min, badly garbled Dutch auto-captions | 1, $0.34 | None, $0.16 | 1 that reversed the meaning, $0.011 |
-| **Total cost** | **$1.85** | **$1.02** | **$0.12** |
+| **Total cost** | **$1.85** | **$0.99** | **$0.12** |
 
 - **Sonnet** is the default choice, including for long videos and poor captions.
 - **Opus** is worth considering for long videos when you want the most detail. Its 2.5-hour summary was the most complete of the three.
