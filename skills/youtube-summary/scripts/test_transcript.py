@@ -26,5 +26,8 @@ def event(seconds, text):
 assert render(
     [{"tStartMs": 0}, event(1, "one\ntwo"), event(2, "\n"), event(5, "three"), event(40, "four"), event(3700, "five")],
     [{"start_time": 0, "title": "A"}, {"start_time": 5, "title": "B"}],
-) == "\n## A [0:00]\n[0:01] one two\n\n## B [0:05]\n[0:05] three\n[0:40] four\n[1:01:40] five"
+) == (
+    "\n## A [0:00 t=0]\n[0:01 t=1] one two\n"
+    "\n## B [0:05 t=5]\n[0:05 t=5] three\n[0:40 t=40] four\n[1:01:40 t=3700] five"
+)
 print("ok")

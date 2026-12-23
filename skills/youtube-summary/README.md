@@ -55,7 +55,11 @@ Factual errors found, and cost per summary:
 
 Start a new session with the model you want. Most of the cost of a short video is loading about 45,000 tokens of instructions and tools, so a Sonnet subagent inside an Opus session saves little or nothing. Your setup may load less.
 
-These are single runs from December 2026, so small differences may be chance. Claude Opus checked every summary against its transcript, including its own, and knew which model wrote which. Costs are measured tokens at API list prices. The skill's wording changed slightly between some runs.
+Two other models, GPT-6.3 Astra and Claude Fable 5.2, then ranked the three summaries of each video without knowing who wrote them. Haiku came last on all four videos with both judges. Opus and Sonnet each took four of the eight first places.
+
+The Sonnet summary they ranked for the 2.5-hour video had help from Fable 5.2 through Claude Code's advisor tool. The table shows a later run without that help, which the judges did not see. Leaving that video out, Sonnet took four first places and Opus two.
+
+These are single runs from December 2026, so small differences may be chance. For the error counts in the table, Claude Opus checked every summary against its transcript, including its own, and knew which model wrote which. Costs are measured tokens at API list prices. The skill's wording changed slightly between some runs.
 
 ## Limits
 

@@ -43,6 +43,10 @@ def clock(seconds):
     return f"{hours}:{minutes:02}:{sec:02}" if hours else f"{minutes}:{sec:02}"
 
 
+def stamp(seconds):
+    return f"[{clock(seconds)} t={int(seconds)}]"
+
+
 def render(events, chapters):
     """Join caption events into timestamped blocks, with chapter headings between."""
     pending = list(chapters or [])
@@ -50,7 +54,7 @@ def render(events, chapters):
 
     def flush():
         if words:
-            lines.append(f"[{clock(start)}] {' '.join(words)}")
+            lines.append(f"{stamp(start)} {' '.join(words)}")
             words.clear()
 
     for event in events:
@@ -61,7 +65,7 @@ def render(events, chapters):
         while pending and pending[0]["start_time"] <= at:
             flush()
             chapter = pending.pop(0)
-            lines.append(f"\n## {chapter['title']} [{clock(chapter['start_time'])}]")
+            lines.append(f"\n## {chapter['title']} {stamp(chapter['start_time'])}")
         if words and at - start >= BLOCK_SECONDS:
             flush()
         if not words:
@@ -80,7 +84,7 @@ def yt_dlp(*args):
     except FileNotFoundError:
         sys.exit("yt-dlp is not installed. See https://github.com/yt-dlp/yt-dlp/wiki/Installation")
     if result.returncode:
-        sys.exit(f"yt-dlp failed:\n{result.stderr.strip()}")
+        sys.exit(f"yt-dlp failed:\n{result.stderr.strip()}\nIf this is an extraction error, update yt-dlp.")
     return result.stdout
 
 
@@ -119,12 +123,12 @@ def main():
         f"Captions: {key} ({label})",
     ])
     path = out / "transcript.txt"
-    path.write_text(
+    text = (
         f"{header}\n\nDESCRIPTION\n{info.get('description') or ''}\n\n"
-        f"TRANSCRIPT\n{body}\n\nEND OF TRANSCRIPT\n",
-        encoding="utf-8",
+        f"TRANSCRIPT\n{body}\n\nEND OF TRANSCRIPT\n"
     )
-    print(f"{header}\nWords: {len(body.split())}\nTranscript: {path}")
+    path.write_text(text, encoding="utf-8")
+    print(f"{header}\nWords: {len(body.split())}\nLines: {text.count(chr(10))}\nTranscript: {path}")
 
 
 if __name__ == "__main__":
