@@ -37,23 +37,25 @@ python3 scripts/transcript.py "https://www.youtube.com/watch?v=aircAruvnKk"
 
 ## Which model to use
 
-I recommend Claude Sonnet for detailed summaries. In a small test it matched Opus at about half the cost.
+I recommend Claude Sonnet. Over four test videos it was about as accurate as Opus, at 55% of the cost.
 
-Results for a 12-minute video with clean, human-made captions:
+Factual errors found, and cost per summary:
 
-| Model | Result | Cost |
-|---|---|---|
-| Opus 5.6 | No factual errors found, good coverage | About $0.44 (estimate) |
-| Sonnet 5.6 | One trivial error, most complete | $0.22 |
-| Haiku 5.5 | Several factual errors, some details missing | $0.015 |
+| Video | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
+|---|---|---|---|
+| 12 min, human-made captions | 1 small, $0.46 | 1 trivial, $0.22 | Several, $0.015 |
+| 21 min, auto-captions, many dates and numbers | None, $0.39 | None, $0.25 | 1 small, $0.017 |
+| 2.5 hours, auto-captions | None, $0.67 | 1 small, $0.39 | At least 6, $0.078 |
+| 4 min, badly garbled Dutch auto-captions | 1, $0.34 | None, $0.16 | 1 that reversed the meaning, $0.011 |
+| **Total cost** | **$1.85** | **$1.02** | **$0.12** |
 
-Haiku is fine for deciding whether a video is worth watching, but don't rely on its details.
+- **Sonnet** is the default choice, including for long videos and poor captions.
+- **Opus** is worth considering for long videos when you want the most detail. Its 2.5-hour summary was the most complete of the three.
+- **Haiku** is fine for deciding whether a video is worth watching. Don't rely on its details, especially for long videos. There it mixed up the host and the guest, and added claims nobody made.
 
-I also ran Sonnet on a 2.5-hour interview with auto-generated captions, about 24,600 words. It cost $0.39 and took just over 2 minutes. The check found one small overstatement and no other factual errors. Sonnet also corrected most names the captions had misspelled.
+Start a new session with the model you want. Most of the cost of a short video is loading about 45,000 tokens of instructions and tools, so a Sonnet subagent inside an Opus session saves little or nothing. Your setup may load less.
 
-Start a new session with the model you want. In my test, a Sonnet subagent inside an Opus session cost slightly more than letting Opus write the summary there, because the subagent first had to load about 45,000 tokens of instructions and tools. Your setup may load less.
-
-These are single runs from December 2026. Claude Opus checked the summaries against the transcripts, including its own. Costs use API list prices, and the Opus figure assumes the same token use as Sonnet. Only Sonnet was tested on the long video, and no model was tested on badly garbled captions.
+These are single runs from December 2026, so small differences may be chance. Claude Opus checked every summary against its transcript, including its own, and knew which model wrote which. Costs are measured tokens at API list prices. The skill's wording changed slightly between some runs.
 
 ## Limits
 
