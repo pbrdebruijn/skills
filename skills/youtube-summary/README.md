@@ -37,9 +37,11 @@ python3 scripts/transcript.py "https://www.youtube.com/watch?v=aircAruvnKk"
 
 ## Which model to use
 
-I recommend Claude Sonnet. Over four test videos it was about as accurate as Opus, at 54% of the cost.
+Use Claude Sonnet in Claude Code and GPT-6.2 Sol in Codex.
 
-Factual errors found, and cost per summary:
+### Claude Code
+
+Over four test videos, Sonnet was about as accurate as Opus, at 54% of the cost. Factual errors found, and cost per summary:
 
 | Video | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
 |---|---|---|---|
@@ -59,7 +61,36 @@ Two other models, GPT-6.3 Astra and Claude Fable 5.2, then ranked the three summ
 
 The Sonnet summary they ranked for the 2.5-hour video had help from Fable 5.2 through Claude Code's advisor tool. The table shows a later run without that help, which the judges did not see. Leaving that video out, Sonnet took four first places and Opus two.
 
-These are single runs from December 2026, so small differences may be chance. For the error counts in the table, Claude Opus checked every summary against its transcript, including its own, and knew which model wrote which. Costs are measured tokens at API list prices. The skill's wording changed slightly between some runs.
+### Codex
+
+I gave the same four videos to nine GPT models, plus Sonnet and Haiku for comparison. GPT-6.3 Astra and Claude Fable 5.2 were the judges again. Rank is the average place out of 11, so lower is better. Time and cost are totals for all four summaries.
+
+| Model | Rank | Major errors found by GPT-6.3 Astra / Fable 5.2 | Time | Cost |
+|---|---|---|---|---|
+| GPT-6 Astra | 2.2 | 0 / 0 | 251 s | $1.45 |
+| **GPT-6.2 Sol** | **2.8** | **1 / 0** | **259 s** | **$0.31** |
+| GPT-6.1 Sol | 3.9 | 0 / 0 | 250 s | $0.29 |
+| GPT-6.2 Astra | 4.0 | 0 / 0 | 229 s | $1.16 |
+| Claude Sonnet 5.6 | 4.8 | 0 / 0 | 114 s | $0.32 |
+| GPT-6.1 Terra | 6.1 | 0 / 1 | 174 s | $0.13 |
+| GPT-6.3 Astra | 6.5 | 0 / 0 | 491 s | $1.50 |
+| GPT-6 Sol | 7.6 | 0 / 0 | 154 s | $0.24 |
+| GPT-5.6 Luna | 8.8 | 3 / 0 | 233 s | $0.03 |
+| Claude Haiku 5.5 | 8.9 | 7 / 1 | 128 s | $0.02 |
+| GPT-6 Luna | 9.5 | 2 / 1 | 159 s | $0.01 |
+
+- **GPT-6.2 Sol** is the best value. Both judges put it first on the 2.5-hour video. It did worse on the garbled Dutch captions, where GPT-6.1 Sol is the safer pick at about the same price.
+- **GPT-6 Astra** ranked highest, at almost five times the price.
+- **GPT-6.3 Astra** wrote far too much. Its summary of the 2.5-hour video was 9,109 words.
+
+I also ran the installed skill once in Codex with GPT-6.2 Sol, on the 12-minute video and with network access allowed, which the skill needs. It took 41 seconds. The summary had one mistyped GitHub link.
+
+> [!NOTE]
+> **How I tested.** One run per model per video, in December 2026, so small differences may be chance. Costs are measured tokens at API list prices.
+>
+> - In the Claude Code test, the models ran the skill itself, and its wording changed slightly between some runs. Claude Opus counted the errors against the transcripts, including its own, and knew which model wrote which summary.
+> - In the Codex test, each model got the transcript and an earlier version of the skill's instructions in one prompt, without tools. Don't compare costs between the two tables, because the Claude Code runs also loaded its instructions and tools. GPT models ran at medium effort and Claude models at their default, up to four at a time.
+> - The judges didn't know who wrote what, but both judged models from their own family, and GPT-6.3 Astra also ranked its own summaries.
 
 ## Limits
 
